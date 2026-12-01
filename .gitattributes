@@ -8,3 +8,6 @@
 *.gif binary
 *.ico binary
 *.webp binary
+# Hipocampo: bastão e pendências juntam as linhas das duas sessões no merge
+.claude/hipocampo/BASTAO.md merge=union
+.claude/hipocampo/PENDENCIAS.md merge=union
