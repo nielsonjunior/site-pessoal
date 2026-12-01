@@ -21,8 +21,12 @@ Thumbs.db
 *.log
 npm-debug.log*
 
-# Claude Code
-.claude/
+# Claude Code: fica fora o que é local de cada máquina; entra o que é do projeto (hooks, agentes, skill, memória)
+.claude/*
+!.claude/settings.json
+!.claude/hipocampo/
+!.claude/agents/
+!.claude/skills/
 
 # Testes
 /coverage/

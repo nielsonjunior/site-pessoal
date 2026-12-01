@@ -210,3 +210,20 @@ Detalhes do harness de testes: **`docs/TESTING.md`**.
 - **Ao adicionar rota nova:** registrar em `tests/e2e/routes.ts`, em `scripts/gen-sitemap.mjs`
   e em `scripts/prerender.mjs` (lista de rotas estáticas). Rotas de serviço/cidade saem
   automaticamente de `src/data`.
+
+## Hipocampo leve (memória de trabalho entre sessões)
+Ao abrir a sessão e depois de compactar, um hook entrega o mapa, o bastão, os briefings abertos e as pendências
+(`.claude/hipocampo/`; regras em `.claude/hipocampo/LEIA-ME.md`). Adaptado de JhouCode/hipocampo.
+- **Bastão** (`.claude/hipocampo/BASTAO.md`): o estado AGORA do trabalho, não histórico. Atualize a cada evento
+  (começou, terminou, ficou esperando o dono): uma linha por frente, assinada com o apelido da sessão (`s-xxxxxx`,
+  mostrado ao abrir). O que acabou sai.
+- **Pendências** (`.claude/hipocampo/PENDENCIAS.md`): o que fica para depois vai para lá, com `arquivos:`;
+  nada de "depois eu faço" só no chat.
+- **Briefings** (`.claude/hipocampo/briefings/`): a sessão que planeja (skill `mesa`) entrega o pedido fechado
+  num arquivo; quem executa muda o `Estado:` e anota o resultado no bastão. É assim que uma sessão fala com a outra.
+- **Modelos, pelo custo da tarefa:** esta sessão planeja, decide com o dono e revisa (Opus); quem programa um
+  pedido já decidido é o subagente `executor` (Sonnet, mais barato); quem confere é o `revisor` (Opus); o
+  `consultor` (Fable, o mais caro) só entra para UMA pergunta difícil e com o "pode" do dono.
+- **Vizinhos:** se o hook avisar que outra sessão mudou arquivos, não os leve no seu commit sem conferir
+  (adicione só os seus arquivos pelo nome, nunca `git add -A`). Na nuvem, bastão e briefing só chegam à outra
+  sessão depois do `git push`.
